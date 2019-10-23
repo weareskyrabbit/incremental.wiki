@@ -5,8 +5,14 @@ class Driver {
     }
     public static void main(String[] args) {
         if (args.length == 0) { usage(); }
+        String input 
         Vector<Token> tokens = tokenize(args[0]);
         tokens = pre_process(tokens);
+    }
+}
+class Tokenizer {
+    Vector<Token> tokenize() {
+        
     }
 }
 class PreProcessor {
@@ -30,4 +36,44 @@ class Token {
         IDENTIFIER = 257,
         PRINT      = 258;
 }
+class Environment {
+    Environment enclosure;
+    Vector<Token> tokens;
+    
+}
+```
+### Error
+```Java
+class ParsingException extends Exception {
+    private String path;
+    private int line;
+    private int offset;
+    public ParsingException(String path, int line, int offset) {
+        this.path = path;
+        this.line = line;
+        this.offset = offset;
+    }
+    public warning(String message) {
+        System.out.println("Warning:" + message);
+        // recover();
+    }
+    public error(String message) {
+        System.out.println("Error:" + message);
+        exit(1);
+    }
+    public void parsing_error(String message) {
+        StringBuilder builder = new StringBuilder();
+        builder.append(String.format("%s:%d:%s¥n", path, line, message));
+        for (int i = 0; i < offset; i++) {
+            builder.append(' ');
+        }
+        builder.append('^');
+        error(builder.toString());
+    }
+}
+```
+```
+Error:main.c:5:expected NUMBER, but found STRING
+n = 1 + "2" * 3;
+        ^
 ```
