@@ -42,13 +42,13 @@ class Environment {
     
 }
 ```
-### Error
-```Java
-class ParsingException extends Exception {
+### CompilingException.java
+```java
+class CompilingException extends Exception {
     private String path;
     private int line;
     private int offset;
-    public ParsingException(String path, int line, int offset) {
+    public CompilingException(String path, int line, int offset) {
         this.path = path;
         this.line = line;
         this.offset = offset;
@@ -72,6 +72,7 @@ class ParsingException extends Exception {
     }
 }
 ```
+## example
 ```
 Error:main.c:5:expected NUMBER, but found STRING
 n = 1 + "2" * 3;
